@@ -1,0 +1,81 @@
+# Every text is MiniMessage: https://docs.papermc.io/adventure/minimessage/format
+# <online> and <max> become the player counts.
+#
+# Keep each value on ONE line, lists too: new versions add the keys you are missing and leave the rest alone.
+# Apply your changes with /motd reload. If the file has an error, the last working settings stay.
+
+[motd]
+line-1 = '<gradient:#3ddc84:#4fc3f7><bold>My Server</bold></gradient> <dark_gray>|</dark_gray> <white>Java and Bedrock</white>'
+# May be empty.
+line-2 = '<gray>Build, explore and</gray> <yellow>survive with friends</yellow>'
+# More MOTDs. Each ping shows line-1 and line-2, or one pair from these lists, at random.
+# Both lists need the same number of entries.
+variants-line-1 = []
+variants-line-2 = []
+# Centers each line by the real width of its letters.
+center = true
+# Width of the text area in the server list, in pixels.
+width-pixels = 270
+
+[players]
+# The maximum shown. 0 uses show-max-players from velocity.toml.
+max = 0
+# The list shown when the mouse is over the player count.
+sample-enabled = true
+sample = ['<gradient:#3ddc84:#4fc3f7><bold>My Server</bold></gradient>', '', '<gray>Players online: <white><online></white><dark_gray>/</dark_gray><white><max></white>']
+
+[version]
+# Shows a text in place of the player count. The game only does that for a server it cannot join,
+# so the entry looks incompatible. Players can still join.
+custom-text-enabled = false
+text = '<green><online></green><gray>/</gray><white><max></white> <dark_gray>players</dark_gray>'
+# The oldest version you accept, such as "1.21.5". Older clients, and clients newer than your proxy knows,
+# see unsupported-text in place of the player count. Empty turns this off. It blocks nobody by itself.
+minimum = ""
+unsupported-text = '<red>Use</red> <gold>1.21.5</gold> <red>or newer</red>'
+
+[icon]
+# A folder inside the plugin folder. PNGs of any size become 64x64 without stretching.
+directory = "icons"
+# If server-icon.png is missing here, the one next to velocity.toml is copied.
+files = ["server-icon.png"]
+# fixed uses the first, random picks one on every ping, rotate goes through them in order.
+mode = "fixed"
+
+[maintenance]
+line-1 = '<gradient:#ffd24d:#ff8c42><bold>MAINTENANCE</bold></gradient> <dark_gray>|</dark_gray> <white>Back soon</white>'
+line-2 = '<gray>We are making the server</gray> <yellow>better</yellow>'
+sample = ['<#ffd24d><bold>Under maintenance</bold>', '<gray>We will be back soon.']
+# Shown in place of the player count. Empty keeps the count.
+version-text = '<red><bold>Maintenance'
+# grayscale turns your icon gray, image uses icon-file.
+icon-mode = "grayscale"
+icon-file = "maintenance-icon.png"
+kick-message = '<#FF4545>The server is under <b>maintenance</b>.<newline><gray>Come back in a bit.'
+# When maintenance starts, removes the players who may not stay.
+kick-online-on-enable = true
+
+[skins]
+# Player heads for any text above, written as <skin:name>. Only 1.21.9 to 1.21.11 draw them in the server list.
+# name = the texture value of the skin, from mineskin.org
+# name-signature = its signature, optional
+# name-fallback = a text for 26.1 and newer, optional. Without it the head disappears and the line is centered again.
+# fire = 'ewogICJ0aW1lc3RhbXAi...'
+# fire-fallback = '<white><!shadow><sprite:block/campfire_fire></!shadow></white>'
+
+[messages]
+reloaded = '<#10FC46>Settings and icons reloaded.'
+reload-failed = '<#FF4545>Could not reload: <reason>. The previous settings are still in use.'
+maintenance-enabled = '<#10FC46>Maintenance is on. Players removed: <b><kicked></b>.'
+maintenance-disabled = '<#10FC46>Maintenance is off.'
+maintenance-already-enabled = '<#FFE33B>Maintenance is already on.'
+maintenance-already-disabled = '<#FFE33B>Maintenance is already off.'
+maintenance-status-on = '<#FFE33B>Maintenance is on. Allowed: <b><count></b> <players>'
+maintenance-status-off = '<#10FC46>Maintenance is off. Allowed: <b><count></b> <players>'
+player-added = '<#10FC46><player> can join during maintenance.'
+player-already-allowed = '<#FFE33B><player> is already allowed.'
+player-removed = '<#10FC46><player> can no longer join during maintenance.'
+player-not-allowed = '<#FFE33B><player> is not on the list.'
+state-save-failed = '<#FF4545>Could not save the maintenance state. See the console.'
+usage-motd = '<#FFE33B>Usage: <b>/motd reload'
+usage-maintenance = '<#FFE33B>Usage: <b>/maintenance on|off|status|allow \<player>|deny \<player></b>'
